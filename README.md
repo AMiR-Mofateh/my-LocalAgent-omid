@@ -16,7 +16,6 @@ searches the web, runs Python, plans your exams and coaches your English — no 
 ![Persian](https://img.shields.io/badge/Persian%20%2F%20English-RTL%20ready-f472b6)
 ![License](https://img.shields.io/badge/license-MIT-8b5cf6)
 
-<img src="docs/home.png" alt="Omid home screen" width="900" />
 
 </div>
 
