@@ -1,0 +1,4 @@
+# Optional: offline voice input (speech-to-text) with Whisper.
+faster-whisper>=1.1
+# NVIDIA GPU acceleration (about 15x faster). On Windows, cuBLAS is taken from Ollama's own CUDA 12 folder.
+nvidia-cudnn-cu12>=9 ; platform_system == "Windows"

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omid · امید</title>
+  <meta name="description" content="Omid (امید) — a private AI agent that runs on your own computer. Offline Mind, Infinite Dreams." />
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/vendor/highlight/styles/github-dark.min.css" id="hljs-theme" />
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="app">
+    <!-- ============================== Sidebar ============================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="orb small"></div>
+        <div>
+          <div class="brand-name">Omid <span class="brand-fa">امید</span></div>
+          <div class="brand-sub">offline mind · infinite dreams</div>
+        </div>
+        <button class="icon-btn only-mobile" id="close-sidebar" title="Close"><i data-icon="x"></i></button>
+      </div>
+
+      <button class="new-chat" id="new-chat"><i data-icon="plus"></i><span>New chat</span><kbd>Ctrl K</kbd></button>
+
+      <div class="search">
+        <i data-icon="search"></i>
+        <input id="search" placeholder="Search chats…" autocomplete="off" />
+      </div>
+
+      <nav class="conversations" id="conversations"></nav>
+
+      <div class="nav-panels">
+        <button data-panel="knowledge"><i data-icon="database"></i><span>Knowledge</span><b id="badge-knowledge"></b></button>
+        <button data-panel="translate"><i data-icon="languages"></i><span>Translate</span><b id="badge-translate"></b></button>
+        <button data-panel="planner"><i data-icon="calendar"></i><span>Planner</span><b id="badge-planner"></b></button>
+        <button data-panel="flashcards"><i data-icon="cards"></i><span>Flashcards</span><b id="badge-cards"></b></button>
+        <button data-panel="memory"><i data-icon="brain"></i><span>Memory</span></button>
+        <button data-panel="settings"><i data-icon="sliders"></i><span>Settings</span></button>
+      </div>
+
+      <div class="hw-card" id="hw-card">
+        <div class="hw-row"><span class="dot" id="ollama-dot"></span><span id="ollama-label">Connecting…</span></div>
+        <div class="hw-row muted" id="gpu-label">GPU —</div>
+        <div class="meter"><div id="vram-bar"></div></div>
+        <div class="hw-row muted tiny" id="vram-label"></div>
+      </div>
+    </aside>
+
+    <!-- ============================== Main ============================== -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="open-sidebar" title="Menu"><i data-icon="menu"></i></button>
+        <div class="modes" id="modes"></div>
+        <div class="topbar-right">
+          <div class="model-picker" id="model-picker">
+            <button class="model-btn" id="model-btn">
+              <span class="model-dot"></span><span id="model-name">model</span><i data-icon="chevron"></i>
+            </button>
+            <div class="model-menu" id="model-menu"></div>
+          </div>
+          <button class="icon-btn" id="export-chat" title="Export chat as Markdown"><i data-icon="download"></i></button>
+          <button class="icon-btn" id="theme-toggle" title="Toggle theme"><i data-icon="moon"></i></button>
+        </div>
+      </header>
+
+      <section class="chat" id="chat">
+        <div class="welcome" id="welcome">
+          <div class="hero">
+            <div class="orb large"><div class="orb-core"></div></div>
+            <h1>Hi<span id="hello-name"></span>, I'm <span class="grad">Omid</span></h1>
+            <div class="hero-sub"><span dir="rtl">امید</span> means <i>hope</i> · <b>O</b>ffline <b>M</b>ind, <b>I</b>nfinite <b>D</b>reams</div>
+            <p class="lead">A private AI agent running entirely on your laptop — it reads your course slides, translates PDFs into Persian,
+              listens to your voice, searches the web, runs code, plans your exams and coaches your English. <b>Nothing leaves your machine.</b></p>
+            <div class="chips" id="hero-chips"></div>
+            <div class="today" id="today"></div>
+          </div>
+          <div class="starters" id="starters"></div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer" id="composer">
+          <div class="attachments" id="attachments"></div>
+          <div class="slash-menu" id="slash-menu"></div>
+          <textarea id="input" rows="1" placeholder="Message Omid…  (type / for commands, or press 🎙️ to talk)" dir="auto"></textarea>
+          <div class="composer-bar">
+            <div class="left">
+              <button class="tool-btn" id="attach-btn" title="Attach images or documents"><i data-icon="paperclip"></i></button>
+              <button class="tool-btn" id="mic-btn" title="Voice input — click, speak, click again (Esc cancels)"><i data-icon="mic"></i></button>
+              <span class="rec-indicator" id="rec-indicator"></span>
+              <button class="tool-btn toggle" id="think-btn" title="Deep thinking (slower, smarter)"><i data-icon="brain"></i><span>Think</span></button>
+              <button class="tool-btn toggle" id="fast-btn" title="Fast model"><i data-icon="zap"></i><span>Fast</span></button>
+              <span class="hint" id="mode-hint"></span>
+            </div>
+            <button class="send" id="send-btn" title="Send (Enter)"><i data-icon="send"></i></button>
+          </div>
+          <input type="file" id="file-input" multiple hidden
+                 accept="image/*,.pdf,.docx,.pptx,.txt,.md,.srt,.vtt,.csv,.json,.py,.js,.html,.css,.java,.c,.cpp" />
+        </div>
+        <div class="footnote">Runs locally with Ollama · answers can be wrong — check important facts.</div>
+      </footer>
+      <div class="drop-overlay" id="drop-overlay"><div><i data-icon="upload"></i><p>Drop images to ask about them,<br/>or documents to add them to your knowledge base</p></div></div>
+    </main>
+
+    <!-- ============================== Drawer ============================== -->
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Panel</h2>
+        <button class="icon-btn" id="close-drawer" title="Close"><i data-icon="x"></i></button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="/static/vendor/marked.umd.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/highlight/highlight.min.js"></script>
+  <script src="/static/vendor/katex/katex.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

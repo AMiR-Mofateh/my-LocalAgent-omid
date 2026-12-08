@@ -1,0 +1,2 @@
+# Optional: OCR for scanned PDFs (image-only pages). Local Agent works without it.
+rapidocr-onnxruntime>=1.2
